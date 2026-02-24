@@ -1,13 +1,13 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
-// function to connect to mongo
+
 const connectDB = async () => {
     try {
         await mongoose.connect(process.env.MONGO_URI);
         console.log("MongoDB is connected ok");
 
-        // initial data setup
+        
         setupDefaultData();
     } catch (err) {
         console.log("mongo connection error:");
@@ -16,12 +16,11 @@ const connectDB = async () => {
     }
 };
 
-// models for setup
 const Role = require('../models/Role');
 const User = require('../models/User');
 
 const setupDefaultData = async () => {
-    // 1. check roles
+
     let roleCount = await Role.countDocuments();
     if (roleCount === 0) {
         console.log("seeding roles and admin...");
@@ -31,7 +30,7 @@ const setupDefaultData = async () => {
             { name: 'USER' }
         ]);
 
-        // 2. add admin user
+   
         let managerRole = roles.find(r => r.name === 'MANAGER');
         let pass = bcrypt.hashSync('admin123', 10);
 

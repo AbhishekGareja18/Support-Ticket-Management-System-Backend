@@ -16,7 +16,7 @@ async function protect(req, res, next) {
             }
 
             req.user = user;
-            req.user.roleName = user.role.name; // helper for authorize
+            req.user.roleName = user.role.name; 
             next();
         } catch (err) {
             res.status(401).json({ message: "bad token" });
@@ -32,7 +32,7 @@ function authorize() {
     return function (req, res, next) {
         let hasAccess = false;
 
-        // checking each role one by one manually
+
         for (let i = 0; i < allowed.length; i++) {
             if (req.user.roleName === allowed[i]) {
                 hasAccess = true;

@@ -1,6 +1,5 @@
 const Ticket = require('../models/Ticket');
 
-// helper for nested format
 function formatTicket(t) {
     return {
         id: t._id,
@@ -16,12 +15,11 @@ function formatTicket(t) {
             name: t.assignedTo.name,
             role: t.assignedTo.role ? t.assignedTo.role.name : 'Unknown'
         } : null,
-        comments: [], // manual loop for comments
-        statusLogs: [], // manual loop for logs
+        comments: [], 
+        statusLogs: [], 
         createdAt: t.created_at
     };
 
-    // manual loop for comments
     for (let j = 0; j < t.comments.length; j++) {
         let c = t.comments[j];
         result.comments.push({
@@ -32,7 +30,7 @@ function formatTicket(t) {
         });
     }
 
-    // manual loop for logs
+  
     for (let k = 0; k < t.statusLogs.length; k++) {
         let l = t.statusLogs[k];
         result.statusLogs.push({
@@ -64,7 +62,7 @@ async function createTicket(req, res) {
             createdBy: req.user._id
         });
 
-        // populate for response
+
         let fullT = await Ticket.findById(t._id).populate({
             path: 'createdBy',
             populate: { path: 'role' }
@@ -91,7 +89,7 @@ async function getTickets(req, res) {
             .populate({ path: 'comments.user', populate: { path: 'role' } })
             .populate({ path: 'statusLogs.changedBy', populate: { path: 'role' } });
 
-        // manually pushing into a list to avoid too much 'AI mapping'
+        
         let finalData = [];
         for (let i = 0; i < tickets.length; i++) {
             let item = formatTicket(tickets[i]);

@@ -7,7 +7,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// connect to mongo
+
 connectDB();
 
 console.log("Setting up the routes...");
@@ -17,7 +17,6 @@ const users = require('./routes/userRoutes');
 const tickets = require('./routes/ticketRoutes');
 const comments = require('./routes/commentRoutes');
 
-// mounting everything here
 app.use('/auth', auth);
 app.use('/users', users);
 app.use('/tickets', tickets);

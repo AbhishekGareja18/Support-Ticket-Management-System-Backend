@@ -28,7 +28,7 @@ async function getComments(req, res) {
 
         if (!t) return res.status(404).json({ message: "no ticket" });
 
-        // manually making the comments list for student project
+      
         let commentList = [];
         for (let i = 0; i < t.comments.length; i++) {
             let c = t.comments[i];
@@ -57,7 +57,6 @@ async function getComments(req, res) {
     }
 }
 
-// update and delete for embedded comments are slightly more complex
 async function updateComment(req, res) {
     try {
         let t = await Ticket.findOne({ "comments._id": req.params.id });

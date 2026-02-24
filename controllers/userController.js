@@ -3,7 +3,7 @@ const User = require('../models/User');
 const Role = require('../models/Role');
 
 async function createUser(req, res) {
-    // using role_id as per swagger and user request
+   
     let { name, email, password, role_id } = req.body;
 
     if (!name || !email || !password || !role_id) {
@@ -11,7 +11,7 @@ async function createUser(req, res) {
     }
 
     try {
-        // we need to find the real Role ObjectId because in MongoDB it is not just a number
+   
         let targetRoleName = "";
         if (role_id == 1) targetRoleName = "MANAGER";
         else if (role_id == 2) targetRoleName = "SUPPORT";
